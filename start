@@ -1,7 +1,24 @@
-echo "# apollo" >> README.md
+#!/usr/bin/env bash
+set -euo pipefail
+
+remote_url="https://github.com/jianmarcoyoung/apollo.git"
+
+if [[ -d .git ]]; then
+  echo "Refusing to initialize: this directory is already a Git repository." >&2
+  exit 1
+fi
+
+if [[ ! -f README.md ]]; then
+  printf '# apollo\n' > README.md
+fi
+
 git init
 git add README.md
 git commit -m "first commit"
 git branch -M main
-git remote add origin https://github.com/jianmarcoyoung/apollo.git
+
+if ! git remote get-url origin >/dev/null 2>&1; then
+  git remote add origin "$remote_url"
+fi
+
 git push -u origin main
